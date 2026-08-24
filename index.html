@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stockbook — Inventory Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-title">
+      <h1>Stockbook</h1>
+      <span class="tagline">inventory, kept like a ledger</span>
+    </div>
+    <nav class="nav-tabs" id="navTabs" role="tablist" aria-label="Main views">
+      <button class="nav-tab active" data-view="dashboard" role="tab" aria-selected="true">Dashboard</button>
+      <button class="nav-tab" data-view="products" role="tab" aria-selected="false">Products</button>
+    </nav>
+    <div class="month-control" id="monthControl">
+      <label for="monthSelect">Viewing</label>
+      <select id="monthSelect"></select>
+    </div>
+  </header>
+
+  <!-- ===================== DASHBOARD VIEW ===================== -->
+  <main id="dashboardView">
+
+    <section class="stats" id="statsRow"></section>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Log a stock entry</h2>
+        <p class="panel-sub">Add a new product or adjust one you already track.</p>
+
+        <form id="stockForm">
+          <div class="field">
+            <label for="productName">Product name</label>
+            <input list="productList" id="productName" placeholder="e.g. Fresh Milk 1L" autocomplete="off" required>
+            <datalist id="productList"></datalist>
+          </div>
+
+          <div class="field">
+            <label>Product photo (optional)</label>
+            <div class="image-upload">
+              <input type="file" id="imageInput" accept="image/*" hidden>
+              <div class="image-preview" id="imagePreview" tabindex="0" role="button" aria-label="Add product photo">
+                <span class="upload-icon">📷</span>
+                <span class="upload-text">Add photo</span>
+              </div>
+              <div class="image-upload-side">
+                <p class="image-hint">A small photo makes items easier to spot while browsing.</p>
+                <button type="button" class="link-btn small" id="removeImageBtn" hidden>Remove photo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="categorySelect">Genre / Category</label>
+              <select id="categorySelect"></select>
+            </div>
+            <div class="field">
+              <label for="threshold">Alert at</label>
+              <input id="threshold" type="number" min="0" placeholder="10">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Movement</label>
+            <div class="toggle-group" role="group" aria-label="Stock movement type">
+              <button type="button" class="toggle-btn in-mode" id="btnIn" aria-pressed="true">+ Stock In</button>
+              <button type="button" class="toggle-btn out-mode" id="btnOut" aria-pressed="false">− Stock Out</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="qty">Quantity</label>
+            <input id="qty" type="number" min="1" step="1" placeholder="0" required>
+          </div>
+
+          <div class="field">
+            <label for="note">Note (optional)</label>
+            <input id="note" placeholder="e.g. Delivery from supplier">
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">Log entry</button>
+          <div class="form-msg" id="formMsg"></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Current inventory</h2>
+        <p class="panel-sub">Everything you have on hand right now.</p>
+
+        <div class="table-toolbar">
+          <input type="text" class="search-input" id="searchInput" placeholder="Search by product or category…">
+        </div>
+
+        <div id="inventoryTableWrap" class="table-scroll">
+          <div class="loading-overlay"><span class="spinner"></span> Loading inventory…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel ledger-panel">
+      <div class="section-title">
+        <h2>Recent activity</h2>
+        <span class="panel-sub" style="margin:0;">Most recent stock movements, newest first</span>
+      </div>
+      <div id="ledgerWrap">
+        <div class="loading-overlay"><span class="spinner"></span> Loading activity…</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== PRODUCTS (CATEGORY GRID) VIEW ===================== -->
+  <main id="productsView" hidden>
+    <div class="panel">
+      <h2>Browse by genre</h2>
+      <p class="panel-sub">Pick a department to see everything stocked in it.</p>
+      <div class="category-grid" id="categoryGrid"></div>
+    </div>
+  </main>
+
+  <!-- ===================== SINGLE CATEGORY VIEW ===================== -->
+  <main id="categoryView" hidden>
+    <div class="panel">
+      <div class="breadcrumb">
+        <button class="link-btn small" id="backToCategories">← All genres</button>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-current" id="categoryTitle"></span>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </main>
+
+  <p class="footer-note">Data is stored privately to your account and stays available next time you open this page.</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
